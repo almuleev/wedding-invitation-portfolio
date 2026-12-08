@@ -1,0 +1,90 @@
+{
+  "couple-by-water.jpg": {
+    "width": 600,
+    "height": 900,
+    "fallback": "images/couple-by-water.svg",
+    "variants": [
+      {
+        "file": "images/couple-by-water.svg",
+        "width": 600
+      }
+    ]
+  },
+  "couple-evening.jpg": {
+    "width": 600,
+    "height": 900,
+    "fallback": "images/couple-evening.svg",
+    "variants": [
+      {
+        "file": "images/couple-evening.svg",
+        "width": 600
+      }
+    ]
+  },
+  "dresscode/dress-beige.jpg": {
+    "width": 600,
+    "height": 900,
+    "fallback": "images/dress-beige.svg",
+    "variants": [
+      {
+        "file": "images/dress-beige.svg",
+        "width": 600
+      }
+    ]
+  },
+  "dresscode/dress-olive.jpg": {
+    "width": 600,
+    "height": 900,
+    "fallback": "images/dress-olive.svg",
+    "variants": [
+      {
+        "file": "images/dress-olive.svg",
+        "width": 600
+      }
+    ]
+  },
+  "dresscode/dress-wine.jpg": {
+    "width": 600,
+    "height": 900,
+    "fallback": "images/dress-wine.svg",
+    "variants": [
+      {
+        "file": "images/dress-wine.svg",
+        "width": 600
+      }
+    ]
+  },
+  "dresscode/suit-black.jpg": {
+    "width": 600,
+    "height": 900,
+    "fallback": "images/suit-black.svg",
+    "variants": [
+      {
+        "file": "images/suit-black.svg",
+        "width": 600
+      }
+    ]
+  },
+  "dresscode/suit-olive.jpg": {
+    "width": 600,
+    "height": 900,
+    "fallback": "images/suit-olive.svg",
+    "variants": [
+      {
+        "file": "images/suit-olive.svg",
+        "width": 600
+      }
+    ]
+  },
+  "dresscode/suit-wine.jpg": {
+    "width": 600,
+    "height": 900,
+    "fallback": "images/suit-wine.svg",
+    "variants": [
+      {
+        "file": "images/suit-wine.svg",
+        "width": 600
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+.invitation-gate{position:fixed;inset:0;height:100%;height:100dvh;min-height:0;padding:24px 0;padding:calc(24px + env(safe-area-inset-top,0px)) 0 calc(24px + env(safe-area-inset-bottom,0px));z-index:100;isolation:isolate;display:grid;place-items:center;overflow:visible;color:#854c53;outline:none}
+.intro-backdrop{position:fixed;inset:-120px -1px;min-height:calc(100vh + 240px);min-height:calc(100lvh + 240px);overflow:hidden;pointer-events:none;z-index:0}
+.intro-curtain{position:absolute;top:0;bottom:0;width:calc(50% + 1px);z-index:0;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;background-color:#701e34;background-image:linear-gradient(90deg,#2507138c 0%,#4c132480 12%,#9a3e5266 29%,#b55b6440 46%,#5f172c90 63%,#330b1d99 82%,#2507138c 100%);background-size:clamp(76px,9vw,140px) 100%;background-repeat:repeat-x;box-shadow:inset -12px 0 25px #19020a60;transition:transform 1.85s cubic-bezier(.65,0,.2,1) .38s;}
+.intro-curtain:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 40% 36%,#ce78802b,transparent 65%),linear-gradient(0deg,#28051277,transparent 35%,transparent 80%,#29091355)}
+.intro-curtain:after{content:none}
+.intro-curtain-left{left:0}.intro-curtain-right{right:0}.intro-curtain-left:before{border-right:1px solid #bc6a6b22}
+.letter-scene{width:min(640px,76vw);text-align:center;position:relative;z-index:1;transform:none;animation:letter-arrival 1s cubic-bezier(.16,1,.3,1) both;transition:opacity .42s ease,transform .7s ease,filter .6s ease}
+.letter-kicker{font:11px/1.8 var(--sans);letter-spacing:2.7px;text-transform:uppercase;color:#e3c2b9;margin:0 0 65px;transform:none;text-shadow:0 2px 6px #26040f}
+.envelope{position:relative;aspect-ratio:640/440;filter:drop-shadow(0 26px 30px #1e031a65);perspective:1000px;transform:rotate(-5deg)}
+.envelope-paper{position:absolute;inset:0;background:#f2eee2;border-radius:3px;box-shadow:0 0 0 1px #e1d8c1}
+.envelope-folds{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.envelope-top-flap{filter:drop-shadow(0 2px 2px #847b6233)}
+.envelope-lace{position:absolute;bottom:calc(100% - 2px);left:0;width:100%;height:auto;z-index:-1;overflow:visible;filter:drop-shadow(0 -1px 1px #fdfcf188)}
+.envelope-lace-bottom{top:calc(100% - 2px);bottom:auto;transform:rotate(180deg)}
+.letter-heading{position:absolute;top:7%;left:10%;right:10%;pointer-events:none;text-shadow:0 1px 0 #fff8}
+.letter-heading>span{display:block;font:clamp(20px,3vw,34px)/1.1 var(--script)}
+.letter-heading h2{font:clamp(39px,6.1vw,69px)/1.1 var(--script);margin:0 0 9px}
+.letter-heading p{font:clamp(11px,1.3vw,16px)/1.2 'Cormorant Garamond',serif;letter-spacing:2px;margin:0;text-transform:uppercase}
+.wax-seal{position:absolute;top:48%;left:50%;width:100px;height:99px;transform:translate(-50%,-12%) rotate(5deg);border:0;border-radius:48% 43% 46% 47% / 44% 49% 43% 48%;background:radial-gradient(ellipse at 37% 28%,#bd5665 0,#9c3249 34%,#752039 63%,#a63d53 81%,#61172d 100%);box-shadow:0 6px 8px #50222660,inset 2px 3px 4px #f1939d99,inset -3px -3px 4px #3c081b99;color:#f5c5b9;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .35s,box-shadow .35s;z-index:3;gap:3px;text-shadow:0 1px 1px #541329}
+.wax-seal:before{content:'';position:absolute;inset:8px;border:2px solid #d7838b88;border-radius:50% 46% 47% 45%;box-shadow:inset 1px 1px 2px #57122a,1px 1px 1px #5f172b}
+.wax-seal-rim{position:absolute;inset:13px;border:1px solid #e6a19966;border-radius:50%;box-shadow:inset 0 1px 2px #47102688}
+.wax-monogram{font:16px/1 var(--script);position:relative;opacity:.85}.wax-open{font:13px/1.4 'Cormorant Garamond',serif;position:relative;font-weight:600;letter-spacing:.3px}.wax-flourish{font:15px/1 serif;opacity:.8;position:relative}
+.wax-seal:hover{transform:translate(-50%,-14%) rotate(1deg) scale(1.07);box-shadow:0 10px 15px #50222660,inset 2px 3px 4px #f1939d99,inset -3px -3px 4px #3c081b99}.wax-seal:focus-visible{outline:2px solid #ad8b59;outline-offset:7px}.wax-seal:disabled{opacity:1;cursor:default}
+.envelope-address{position:absolute;bottom:10%;left:13%;right:13%;transform:rotate(1deg)}
+.envelope-address>div{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #c9b7a666;padding:4px 0}
+.envelope-address span{font:10px/1.4 'Cormorant Garamond',serif;letter-spacing:1.6px;color:#a38b7d;min-width:49px;text-transform:uppercase;text-align:left}
+.envelope-address i{font:22px/1.2 var(--script);color:#a17c77;flex:1;white-space:nowrap}
+.letter-hint{transform:none;font:12px/1.7 var(--sans);color:#e4c4ba;margin:65px 0 0;letter-spacing:.6px;text-shadow:0 1px 8px #26040f}
+.letter-hint>span{display:block;font:25px/1.5 var(--script);color:#cca79d;margin-top:12px}
+.is-opening .letter-scene{animation:none;opacity:0;transform:translateY(25px) rotate(-2deg) scale(1.08);filter:blur(4px);pointer-events:none}
+.is-opening .intro-curtain-left{transform:translate3d(-104%,0,0)}.is-opening .intro-curtain-right{transform:translate3d(104%,0,0)}
+.invitation-gate.is-opening{pointer-events:none}
+@keyframes letter-arrival{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){.letter-scene{width:84vw;max-width:480px}.letter-kicker{font-size:10px;letter-spacing:1.4px;margin-bottom:50px;max-width:230px;margin-left:auto;margin-right:auto}.letter-heading{top:8%;left:6%;right:6%}.letter-heading>span{font-size:clamp(19px,5vw,27px)}.letter-heading h2{font-size:clamp(34px,9vw,50px);margin-bottom:5px}.letter-heading p{font-size:12px;letter-spacing:1px}.wax-seal{width:70px;height:70px;top:48%;gap:1px}.wax-seal:before{inset:5px;border-width:1.5px}.wax-seal-rim{inset:9px}.wax-monogram{font-size:12px}.wax-open{font-size:12px}.wax-flourish{font-size:12px}.envelope-address{left:9%;right:9%;bottom:8%}.envelope-address>div{gap:7px;padding:3px 0}.envelope-address span{font-size:8px;letter-spacing:.6px;min-width:34px}.envelope-address i{font-size:clamp(13px,3.8vw,21px)}.letter-hint{font-size:11px;margin-top:53px;letter-spacing:.1px}.letter-hint>span{font-size:25px;margin-top:9px}}
+@media(max-height:600px) and (min-width:701px){.letter-scene{width:420px}.letter-kicker{margin-bottom:35px}.letter-hint{margin-top:37px}.letter-heading>span{font-size:25px}.letter-heading h2{font-size:49px}.wax-seal{width:75px;height:75px}.envelope-address i{font-size:17px}}
+@media(max-width:700px){.wax-seal{width:64px;height:64px;top:47%}.envelope-address{bottom:5%}}
+@media(prefers-reduced-motion:reduce){.letter-scene{animation:none;transform:none}.intro-curtain,.letter-scene,.wax-seal{transition:none}.is-opening .letter-scene{transform:none;filter:none}}
+
+/* Separate areas keep the heading, seal and address apart at every envelope size. */
+.envelope{container-type:inline-size;display:grid;grid-template-rows:43% 31% 26%}
+.letter-heading{position:relative;grid-row:1;align-self:center;top:auto;left:auto;right:auto;margin:0 8%}
+.letter-heading>span{font-size:5.1cqw}
+.letter-heading h2{font-size:10.3cqw;line-height:1.1;margin:0 0 5px}
+.letter-heading p{font-size:clamp(11px,2.4cqw,16px);line-height:1.2;letter-spacing:1px}
+.wax-seal{position:relative;grid-row:2;align-self:center;justify-self:center;top:auto;left:auto;width:clamp(58px,15cqw,96px);height:clamp(58px,15cqw,96px);transform:rotate(5deg)}
+.wax-seal:hover{transform:rotate(1deg) scale(1.05)}
+.envelope-address{position:relative;grid-row:3;align-self:center;justify-self:center;top:auto;bottom:auto;left:auto;right:auto;width:76%;margin:0}
+.envelope-address i{font-size:clamp(12px,3.4cqw,22px)}
+@media(max-width:700px){.letter-heading>span{font-size:5.1cqw}.letter-heading h2{font-size:10.3cqw}.envelope-address{width:84%}.envelope-address>div{padding:2px 0}.envelope-address span{font-size:8px}.wax-seal{gap:1px}}
+
+/* All invitation lettering uses the same locally loaded calligraphic face. */
+.letter-heading p{font-family:var(--script);font-size:clamp(15px,3.8cqw,25px);line-height:1.15;letter-spacing:0;text-transform:none}
+.envelope-address span{font-family:var(--script);font-size:clamp(12px,2.4cqw,16px);line-height:1.3;letter-spacing:0;text-transform:none}
+.wax-open{font-family:var(--script);font-size:clamp(14px,2.8cqw,18px);font-weight:400;line-height:1.15;letter-spacing:0}
+.letter-kicker{font-family:var(--script);font-size:25px;line-height:1.35;letter-spacing:0;text-transform:none}
+.letter-hint{font-family:var(--script);font-size:25px;line-height:1.4;letter-spacing:0}
+@media(max-width:700px){.letter-kicker{font-size:22px;max-width:270px}.letter-hint{font-size:22px}}
+
+/* The flap and its lettering share one hinge; the whole letter departs only afterwards. */
+.envelope-flap{position:absolute;inset:0;display:grid;grid-template-rows:43% 31% 26%;transform-origin:50% 0;transform-style:preserve-3d;backface-visibility:hidden;z-index:1;pointer-events:none}
+.envelope-flap>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.is-opening .letter-scene{animation:letter-depart 1.35s cubic-bezier(.22,.61,.36,1) both;transition:none;filter:none;pointer-events:none}
+.is-opening .wax-seal{animation:seal-release .55s ease-in both}
+.is-opening .envelope-flap{animation:flap-unfold .85s cubic-bezier(.25,.65,.3,1) .18s both}
+.is-opening .letter-kicker,.is-opening .letter-hint{animation:letter-details-fade .3s ease both}
+.intro-curtain{transition-duration:1.45s;transition-delay:1s}
+@keyframes seal-release{0%{opacity:1;transform:rotate(5deg) scale(1)}35%{opacity:1;transform:translateY(-7px) rotate(-8deg) scale(1.12)}100%{opacity:0;transform:translate(18px,6px) rotate(24deg) scale(.65)}}
+@keyframes flap-unfold{from{transform:rotateX(0)}to{transform:rotateX(160deg)}}
+@keyframes letter-depart{0%{opacity:1;transform:translateY(0) scale(1)}25%{opacity:1;transform:translateY(-3px) rotate(-3deg) scale(1.025)}65%{opacity:1;transform:translateY(-18px) rotate(0) scale(1.04)}100%{opacity:0;transform:translateY(-80px) rotate(0) scale(1.08)}}
+@keyframes letter-details-fade{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.is-opening .letter-scene,.is-opening .wax-seal,.is-opening .envelope-flap,.is-opening .letter-kicker,.is-opening .letter-hint{animation:none}.is-opening .letter-scene{opacity:0}.intro-curtain{transition-duration:.01ms;transition-delay:0ms}}
+
+
+/* A theatrical motto introduces the letter without crowding the envelope. */
+.letter-kicker{margin-bottom:42px}
+.letter-eyebrow{display:block;font-size:19px;line-height:1.35;color:#d9b4aa}
+.letter-motto{display:block;font:32px/1.2 var(--script);color:#f2ded0;margin-top:12px;text-wrap:balance}
+@media(max-width:700px){.letter-kicker{max-width:290px;margin-bottom:32px}.letter-eyebrow{font-size:17px}.letter-motto{font-size:28px;margin-top:10px}}
+@media(max-height:600px) and (min-width:701px){.letter-kicker{margin-bottom:27px}.letter-motto{font-size:27px}}
+
+.envelope-address-sender span{min-width:auto;flex-shrink:0}.envelope-address-sender i{white-space:normal;text-wrap:balance}
+
+/* Center within the visible viewport; keep the fabric behind browser safe areas. */
+html.invitation-active,html.invitation-active body{background:#701e34;overscroll-behavior:none}
+.letter-scene{width:min(640px,76vw,calc((100dvh - 300px)*1.25))}
+@media(max-width:700px){.letter-scene{width:min(480px,84vw,calc((100dvh - 250px)*1.25))}}
+@media(max-height:600px){
+ .invitation-gate{padding-top:16px;padding-bottom:16px}
+ .letter-scene{width:min(380px,76vw,calc((100dvh - 170px)*1.1))}
+ .letter-kicker{margin-bottom:26px;max-width:none}
+ .letter-eyebrow{font-size:14px}
+ .letter-motto{font-size:23px;margin-top:8px}
+ .letter-hint{font-size:17px;margin-top:30px}
+ .letter-hint>span{font-size:21px;margin-top:6px}
+}
+.wax-seal{padding:0}
+.wax-monogram{white-space:nowrap;font-size:clamp(12px,2.5cqw,16px)}
