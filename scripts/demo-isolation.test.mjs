@@ -36,6 +36,13 @@ test('demo rejects server code, private storage, original raster media and organ
   assert.doesNotThrow(() => checkDemoFile('images/example.svg', '<svg xmlns="http://www.w3.org/2000/svg"/>'));
 });
 
+test('only the exact authorised Red Square map is allowed as external navigation', () => {
+  const map = 'https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0';
+  assert.doesNotThrow(() => checkDemoFile('assets/index-test.js', `const map="${map}"`));
+  assert.throws(() => checkDemoFile('assets/index-test.js', `const map="${map}&redirect=other"`));
+  assert.throws(() => checkDemoFile('assets/index-test.js', 'const map="https://yandex.ru/maps/?text=other"'));
+});
+
 test('only the exact approved outfit photos and audio pass the media exception', () => {
   const name = 'images/dresscode/dress-beige.jpg';
   const photo = readFileSync(new URL('../public/' + name, import.meta.url));

@@ -89,7 +89,7 @@ export default function App() {
               <p className="venue-card-date">15 июня 2030</p>
               <dl className="venue-times"><div><dt>Сбор гостей</dt><dd>13:30</dd></div><div><dt>Регистрация</dt><dd>14:00</dd></div></dl>
               <p className="venue-note">{wedding.venueNote}</p>
-              <div className="button-row"><a className="button button-wine" href={wedding.mapUrl} target="_blank" rel="noreferrer" aria-label="Как добраться до демонстрационного дворца"><Icon name="pin"/>Как добраться</a></div>
+              <div className="button-row"><a className="button button-wine" href={wedding.mapUrl} target="_blank" rel="noreferrer" aria-label="Открыть карту Красной площади" title="Демонстрационная ссылка: Красная площадь, Москва"><Icon name="pin"/>Как добраться</a></div>
             </div>
           </article>
           <article className="venue-card venue-card-theatre reveal" aria-labelledby="theatre-venue-title">
@@ -101,7 +101,7 @@ export default function App() {
               <dl className="venue-times"><div><dt>Сбор гостей</dt><dd>{wedding.theatre.gathering}</dd></div><div><dt>Спектакль</dt><dd>{wedding.theatre.performance}</dd></div></dl>
               <p className="venue-note">Наш праздничный спектакль «Наша история». В главных ролях — жених и невеста.</p>
               <p className="venue-entrance">{wedding.theatre.entrance}</p>
-              <div className="button-row"><a className="button button-wine" href={wedding.theatre.mapUrl} target="_blank" rel="noreferrer" aria-label="Как добраться до демонстрационного театра"><Icon name="pin"/>Как добраться</a></div>
+              <div className="button-row"><a className="button button-wine" href={wedding.theatre.mapUrl} target="_blank" rel="noreferrer" aria-label="Открыть карту Красной площади" title="Демонстрационная ссылка: Красная площадь, Москва"><Icon name="pin"/>Как добраться</a></div>
             </div>
           </article>
         </div>

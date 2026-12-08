@@ -33,6 +33,7 @@ export function checkDemoFile(file, content) {
     'http://www.w3.org/2000/svg', 'http://www.w3.org/1998/Math/MathML',
     'http://www.w3.org/1999/xlink', 'http://www.w3.org/XML/1998/namespace',
     'https://react.dev/errors/',
+    'https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0', // Owner-authorised demonstration map.
   ]);
   for (const match of text.matchAll(/https?:\/\/[^\s"'<>`\\)]+/g)) {
     if (!safeIdentifiers.has(match[0])) throw new Error(`External address in demo: ${file}`);
