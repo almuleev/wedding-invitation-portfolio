@@ -47,7 +47,7 @@ export default function InvitationGate({ onOpening, onOpened }: { onOpening: () 
   return <div ref={gate} tabIndex={-1} className={`invitation-gate ${opening ? 'is-opening' : ''}`} role="dialog" aria-busy={pending && !opening} aria-modal={opening ? undefined : true} aria-hidden={opening || undefined} inert={opening} aria-labelledby="letter-title" aria-describedby="letter-hint">
     <div className="intro-backdrop" aria-hidden="true"><div className="intro-curtain intro-curtain-left"/><div className="intro-curtain intro-curtain-right" onTransitionEnd={e => { if (opening && e.target === e.currentTarget && e.propertyName === 'transform') onOpened(); }}/></div>
     <div className="letter-scene">
-      <p className="letter-kicker"><span className="letter-eyebrow">Особенное письмо для особенных людей</span><span className="letter-motto">Премьера неотвратима,<br/>свадьба незабываема</span></p>
+      <p className="letter-kicker"><span className="letter-eyebrow">{import.meta.env.VITE_DEMO_MODE === '1' ? 'Интерактивная демоверсия портфолио' : 'Особенное письмо для особенных людей'}</span><span className="letter-motto">Премьера неотвратима,<br/>свадьба незабываема</span></p>
       <div className="envelope">
         <Lace/><Lace bottom/>
         <div className="envelope-paper"/>

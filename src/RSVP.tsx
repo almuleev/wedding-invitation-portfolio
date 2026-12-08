@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { wedding } from './wedding';
 import { Icon } from './Illustrations';
 
+const demo = import.meta.env.VITE_DEMO_MODE === '1';
+
 export default function RSVP() {
   const [attendance, setAttendance] = useState('yes');
   const [registryAttendance, setRegistryAttendance] = useState(false);
@@ -19,6 +21,11 @@ export default function RSVP() {
     const form = e.currentTarget;
     const data = new FormData(form);
     setStatus('sending'); setError('');
+    if (demo) {
+      setGuestName(String(data.get('name') || '').trim());
+      setStatus('success');
+      return;
+    }
     try {
       const response = await fetch(`${import.meta.env.BASE_URL}api/rsvp`, {method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify({name:String(data.get('name')||'').trim(),attendance,registryAttendance:attendance==='yes' && registryAttendance,drinks:attendance==='yes'?drinks:[],comment:String(data.get('comment')||'').trim(),website:data.get('website')})});
       if (!response.ok) {
@@ -28,10 +35,11 @@ export default function RSVP() {
       setGuestName(String(data.get('name')||'').trim()); setStatus('success');
     } catch (err) {setStatus('error');setError(err instanceof Error?err.message:'Ошибка соединения. Попробуйте ещё раз.');}
   }
-  if(status==='success') return <div className="rsvp-success" role="status"><Icon name={attendance==='yes'?'heart':'check'}/><h3>Спасибо, {guestName.split(' ')[0]}!</h3><p>{attendance==='yes'?'Ваш ответ сохранён. Очень ждём встречи с вами в наш особенный день.':'Ваш ответ сохранён. Спасибо, что сообщили — будем мысленно рядом!'}</p><button className="text-button" onClick={()=>{setStatus('idle');setAttendance('yes');setRegistryAttendance(false);setDrinks([]);}}>Заполнить для другого гостя</button></div>;
+  if(status==='success') return <div className="rsvp-success" role="status"><Icon name={attendance==='yes'?'heart':'check'}/><h3>Спасибо, {guestName.split(' ')[0]}!</h3><p>{demo ? 'Так выглядит подтверждение ответа. Это демонстрация: данные никуда не отправлены и не сохранены.' : attendance==='yes'?'Ваш ответ сохранён. Очень ждём встречи с вами в наш особенный день.':'Ваш ответ сохранён. Спасибо, что сообщили — будем мысленно рядом!'}</p><button className="text-button" onClick={()=>{setStatus('idle');setAttendance('yes');setRegistryAttendance(false);setDrinks([]);}}>Заполнить для другого гостя</button></div>;
   return <form className="rsvp-form" onSubmit={submit}>
     <label className="field-label" htmlFor="guest-name">Ваше имя и фамилия <span>*</span></label>
-    <input id="guest-name" name="name" placeholder="Например, Анна Иванова" autoComplete="name" minLength={2} maxLength={120} required />
+    {demo && <p className="field-help">Попробуйте анкету с вымышленным именем. Ответ останется только на экране до обновления страницы.</p>}
+    <input id="guest-name" name="name" placeholder={demo ? 'Например, Демонстрационный гость' : 'Например, Анна Иванова'} autoComplete={demo ? 'off' : 'name'} minLength={2} maxLength={120} required />
     <div className="honeypot" aria-hidden="true"><label>Сайт<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
     <fieldset><legend>Сможете разделить этот день с нами?</legend><div className="attendance-options">
       <label className={`choice-card ${attendance==='yes'?'selected':''}`}><input type="radio" name="attendance" value="yes" checked={attendance==='yes'} onChange={()=>setAttendance('yes')}/><span className="radio-mark"/><span>С удовольствием приду!</span></label>

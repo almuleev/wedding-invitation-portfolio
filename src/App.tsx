@@ -62,7 +62,7 @@ export default function App() {
     {title:'О самом важном',text:'Главный подарок — возможность провести время вместе.',icon:'gift'},
   ];
   return <div ref={root}>
-    <aside id="portfolio-notice" className="portfolio-notice">Портфолио · вымышленные данные. Анкета сохраняет только локальные тестовые ответы. Не вводите личные данные.</aside>
+    <aside id="portfolio-notice" className="portfolio-notice">{import.meta.env.VITE_DEMO_MODE === '1' ? 'Демоверсия портфолио · вымышленные данные. Анкету можно попробовать — ответы никуда не отправляются и не сохраняются.' : 'Портфолио · вымышленные данные. Анкета сохраняет только локальные тестовые ответы. Не вводите личные данные.'}</aside>
     <div className={gateVisible && !gateOpening ? "invitation-content is-concealed" : "invitation-content"} inert={gateVisible && !gateOpening} aria-hidden={(gateVisible && !gateOpening) || undefined}>
     <a className="skip-link" href="#date">Перейти к приглашению</a>
     <header className="site-header"><a className="monogram" href="#home" aria-label="Алексей и Анна — наверх"><Monogram/></a><nav className="desktop-nav" aria-label="Разделы приглашения">{navItems.slice(0,4).map(([id,label])=><a href={`#${id}`} key={id} className={active===id?'active':''}>{label}</a>)}</nav><a className="header-rsvp" href="#rsvp">Буду с вами <span>♡</span></a><button className="menu-toggle" aria-label={menuOpen?'Закрыть меню':'Открыть меню'} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={()=>setMenuOpen(!menuOpen)}><Icon name={menuOpen?'close':'menu'}/></button></header>

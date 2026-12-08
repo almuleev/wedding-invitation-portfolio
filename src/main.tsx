@@ -22,7 +22,7 @@ async function start() {
     finally { clearTimeout(timer); }
   }
   const adminPath = import.meta.env.BASE_URL + 'admin';
-  const isAdmin = window.location.pathname === adminPath || window.location.pathname === adminPath + '/';
+  const isAdmin = import.meta.env.VITE_DEMO_MODE !== '1' && (window.location.pathname === adminPath || window.location.pathname === adminPath + '/');
   const Screen = isAdmin ? (await import('./admin/Admin')).default : App;
   createRoot(document.getElementById('root')!).render(<React.StrictMode><Screen /></React.StrictMode>);
 }

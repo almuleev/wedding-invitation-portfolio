@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
 if (!files.length) throw new Error('No tracked files: stage the intended publication first.');
 const allowedRoots = new Set(['src', 'server', 'scripts', 'docs']);
-const allowedTop = new Set(['.gitignore', '.gitattributes', 'AGENTS.md', 'README.md', 'package.json', 'package-lock.json', 'tsconfig.json', 'vite.config.ts', 'index.html']);
+const allowedTop = new Set(['.gitignore', '.gitattributes', 'AGENTS.md', 'README.md', 'package.json', 'package-lock.json', 'tsconfig.json', 'vite.config.ts', 'index.html', '.github/workflows/demo.yml']);
 const problems = [];
 for (const file of files) {
   const allowed = allowedTop.has(file) || allowedRoots.has(file.split('/')[0]) || file === 'public/favicon.svg' || /^public\/fonts\/(?:webfont-\d+\.woff2|fonts\.css|[a-z]+-OFL\.txt)$/.test(file) || /^public\/images\/[a-z-]+\.svg$/.test(file) || file === 'public/audio/demo-soundtrack.wav';
