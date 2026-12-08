@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process';
-import { writeFileSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { writeFileSync, readFileSync } from 'node:fs';
+import { addDemoPolicy, validateDemoBase, verifyDemoDirectory } from './demo-isolation.mjs';
 
-const env = { ...process.env, VITE_DEMO_MODE: '1' };
+const env = { ...process.env, VITE_DEMO_MODE: '1', BASE_PATH: validateDemoBase(process.env.BASE_PATH || '/') };
 for (const args of [
   ['node_modules/typescript/bin/tsc', '--noEmit'],
   ['node_modules/vite/bin/vite.js', 'build', '--outDir', 'dist-demo'],
@@ -11,11 +11,6 @@ for (const args of [
   if (result.status !== 0) process.exit(result.status || 1);
 }
 writeFileSync('dist-demo/.nojekyll', '');
-// Ensure the static publication has no organiser client or RSVP API calls.
-for (const file of readdirSync('dist-demo/assets')) {
-  if (/admin/i.test(file)) throw new Error('Organiser code must not be in the public demo.');
-  if (file.endsWith('.js') && /api\/rsvp|api\/admin/.test(readFileSync(join('dist-demo/assets', file), 'utf8'))) {
-    throw new Error('The public demo must not call a guest or organiser API.');
-  }
-}
-console.log('Static demo verified: no RSVP API calls or organiser bundles.');
+writeFileSync('dist-demo/index.html', addDemoPolicy(readFileSync('dist-demo/index.html', 'utf8')));
+verifyDemoDirectory('dist-demo');
+console.log('Static demo isolation verified: browser network/form restrictions, local assets, no API or visitor storage.');

@@ -10,7 +10,7 @@
     "build:demo": "node scripts/build-demo.mjs",
     "start": "node server/index.mjs",
     "check": "tsc --noEmit",
-    "test": "node --test server/validation.test.mjs server/api.test.mjs server/admin.test.mjs server/media.test.mjs server/audio.test.mjs",
+    "test": "node --test server/validation.test.mjs server/api.test.mjs server/admin.test.mjs server/media.test.mjs server/audio.test.mjs scripts/demo-isolation.test.mjs",
     "privacy:check": "node scripts/check-public.mjs",
     "admin:password": "node scripts/set-admin-password.mjs"
   },
