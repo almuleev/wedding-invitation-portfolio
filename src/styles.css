@@ -108,3 +108,4 @@
 @media(max-width:400px){.venue-card{padding:26px 18px}.venue-card .venue-content h3{font-size:28px}.venue-card>.eyebrow{letter-spacing:1.4px}}
 
 .portfolio-notice{position:relative;z-index:5;padding:12px 24px;background:#efe5d6;color:#591d28;text-align:center;font:12px/1.6 Manrope,sans-serif}
+.venue-card .venue-art{height:220px;margin:18px auto 24px}.venue-illustration{display:block;width:100%;height:100%;max-width:560px;flex-shrink:0}.music-credit{margin:0 auto 24px;padding:0 24px;max-width:680px;text-align:center;color:var(--muted);font:12px/1.7 var(--sans)}.music-credit summary{cursor:pointer}.music-credit p{margin:10px 0}.music-credit a{text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.venue-card .venue-art{height:190px;margin:14px auto 20px}}

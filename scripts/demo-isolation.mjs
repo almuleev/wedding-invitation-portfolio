@@ -1,5 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+
+const approvedMedia = JSON.parse(readFileSync(new URL('./approved-media.json', import.meta.url), 'utf8'));
 
 export const demoPolicy = "default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'";
 
@@ -13,7 +16,11 @@ export function addDemoPolicy(html) {
 }
 
 export function checkDemoFile(file, content) {
-  const allowed = /^(?:index\.html|\.nojekyll|favicon\.svg|assets\/index-[A-Za-z0-9_-]+\.(?:js|css)|fonts\/(?:fonts\.css|webfont-\d+\.woff2|[a-z]+-OFL\.txt)|images\/[a-z-]+\.svg|audio\/demo-soundtrack\.wav)$/;
+  if (Object.hasOwn(approvedMedia, file)) {
+    if (createHash('sha256').update(content).digest('hex') !== approvedMedia[file]) throw new Error(`Approved media changed: ${file}`);
+    return;
+  }
+  const allowed = /^(?:index\.html|\.nojekyll|favicon\.svg|assets\/index-[A-Za-z0-9_-]+\.(?:js|css)|fonts\/(?:fonts\.css|webfont-\d+\.woff2|[a-z]+-OFL\.txt)|images\/[a-z-]+\.svg)$/;
   if (!allowed.test(file)) throw new Error(`Unexpected demo file: ${file}`);
   if (/\.(woff2|wav)$/.test(file) || /-OFL\.txt$/.test(file)) return;
   const text = content.toString('utf8');

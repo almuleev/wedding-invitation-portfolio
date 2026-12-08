@@ -8,3 +8,4 @@
 *.yml text eol=lf
 *.md text eol=lf
 *.py text eol=lf
+public/audio/CREDITS.txt text eol=lf

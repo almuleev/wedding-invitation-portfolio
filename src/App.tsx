@@ -120,6 +120,7 @@ export default function App() {
       <section className="closing-section"><div className="reveal"><CouplePhoto small/><h2>До скорой встречи!</h2><p>С любовью и предвкушением,</p><span className="closing-signature">Алексей и Анна</span><span className="closing-date">15 · 06 · 2030</span><Bow/></div></section>
     </main>
     <footer><a className="monogram" href="#home" aria-label="Вернуться наверх"><Monogram/></a><span>Этот день станет особенным благодаря вам.</span><a href="#rsvp">Подтвердить присутствие</a></footer>
+    <details className="music-credit"><summary>Музыка приглашения</summary><p>«Canon in D Major» — Kevin MacLeod (incompetech.com), CC BY 3.0. Композитор — Иоганн Пахельбель. Добавлен звук конверта, изменены громкость и плавность начала и окончания.</p><a href={`${import.meta.env.BASE_URL}audio/CREDITS.txt`} target="_blank" rel="noreferrer">Источник записи и лицензия</a></details>
     </div>
     <BackgroundMusic ref={music} revealed={!gateVisible}/>
     {gateVisible && <InvitationGate onOpening={beginOpening} onOpened={finishOpening}/>}

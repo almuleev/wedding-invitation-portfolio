@@ -22,68 +22,116 @@
     ]
   },
   "dresscode/dress-beige.jpg": {
-    "width": 600,
-    "height": 900,
-    "fallback": "images/dress-beige.svg",
+    "width": 900,
+    "height": 1500,
+    "fallback": "images/dresscode/dress-beige.jpg?v=083185c84284",
     "variants": [
       {
-        "file": "images/dress-beige.svg",
-        "width": 600
+        "file": "images/responsive/dress-beige-083185c84284-320.webp",
+        "width": 320
+      },
+      {
+        "file": "images/responsive/dress-beige-083185c84284-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/dress-beige-083185c84284-900.webp",
+        "width": 900
       }
     ]
   },
   "dresscode/dress-olive.jpg": {
-    "width": 600,
-    "height": 900,
-    "fallback": "images/dress-olive.svg",
+    "width": 900,
+    "height": 1500,
+    "fallback": "images/dresscode/dress-olive.jpg?v=e3dc4fd6fe8c",
     "variants": [
       {
-        "file": "images/dress-olive.svg",
-        "width": 600
+        "file": "images/responsive/dress-olive-e3dc4fd6fe8c-320.webp",
+        "width": 320
+      },
+      {
+        "file": "images/responsive/dress-olive-e3dc4fd6fe8c-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/dress-olive-e3dc4fd6fe8c-900.webp",
+        "width": 900
       }
     ]
   },
   "dresscode/dress-wine.jpg": {
-    "width": 600,
-    "height": 900,
-    "fallback": "images/dress-wine.svg",
+    "width": 900,
+    "height": 1500,
+    "fallback": "images/dresscode/dress-wine.jpg?v=c3a00f5b33a6",
     "variants": [
       {
-        "file": "images/dress-wine.svg",
-        "width": 600
+        "file": "images/responsive/dress-wine-c3a00f5b33a6-320.webp",
+        "width": 320
+      },
+      {
+        "file": "images/responsive/dress-wine-c3a00f5b33a6-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/dress-wine-c3a00f5b33a6-900.webp",
+        "width": 900
       }
     ]
   },
   "dresscode/suit-black.jpg": {
-    "width": 600,
-    "height": 900,
-    "fallback": "images/suit-black.svg",
+    "width": 900,
+    "height": 1500,
+    "fallback": "images/dresscode/suit-black.jpg?v=1d3e65cc45d9",
     "variants": [
       {
-        "file": "images/suit-black.svg",
-        "width": 600
+        "file": "images/responsive/suit-black-1d3e65cc45d9-320.webp",
+        "width": 320
+      },
+      {
+        "file": "images/responsive/suit-black-1d3e65cc45d9-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/suit-black-1d3e65cc45d9-900.webp",
+        "width": 900
       }
     ]
   },
   "dresscode/suit-olive.jpg": {
-    "width": 600,
-    "height": 900,
-    "fallback": "images/suit-olive.svg",
+    "width": 900,
+    "height": 1500,
+    "fallback": "images/dresscode/suit-olive.jpg?v=6ba4356b0a69",
     "variants": [
       {
-        "file": "images/suit-olive.svg",
-        "width": 600
+        "file": "images/responsive/suit-olive-6ba4356b0a69-320.webp",
+        "width": 320
+      },
+      {
+        "file": "images/responsive/suit-olive-6ba4356b0a69-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/suit-olive-6ba4356b0a69-900.webp",
+        "width": 900
       }
     ]
   },
   "dresscode/suit-wine.jpg": {
-    "width": 600,
-    "height": 900,
-    "fallback": "images/suit-wine.svg",
+    "width": 900,
+    "height": 1500,
+    "fallback": "images/dresscode/suit-wine.jpg?v=0b481587941f",
     "variants": [
       {
-        "file": "images/suit-wine.svg",
-        "width": 600
+        "file": "images/responsive/suit-wine-0b481587941f-320.webp",
+        "width": 320
+      },
+      {
+        "file": "images/responsive/suit-wine-0b481587941f-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/suit-wine-0b481587941f-900.webp",
+        "width": 900
       }
     ]
   }

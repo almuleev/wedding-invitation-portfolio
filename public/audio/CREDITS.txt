@@ -1,0 +1,21 @@
+Canon in D Major
+Recording: Kevin MacLeod (incompetech.com)
+Composition: Johann Pachelbel
+License: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+
+Recording and licence source:
+https://commons.wikimedia.org/wiki/File:Canon_in_D_Major_(ISRC_USUAN1100301).mp3
+
+Downloaded edition: Wikimedia Commons current version, 5 June 2022,
+approximately 4 minutes 25 seconds. The source page documents speed,
+pitch and reverberation adjustments to the original recording.
+
+Changes in this project: volume reduced, fade-in and fade-out applied,
+opening-paper sound prepended; re-encoded as MP3. Music begins at 2.8 s.
+No endorsement by the composer, performer or source is implied.
+
+The opening sound is the project owner's authorised envelope-opening
+recording, stripped of metadata. It is not the original site's music.
+All audio is served from the demo's own static files. No third-party
+player or requests to the event website are used.

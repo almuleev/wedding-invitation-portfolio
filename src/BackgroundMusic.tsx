@@ -19,7 +19,7 @@ const BackgroundMusic = forwardRef<MusicHandle, { revealed: boolean }>(function 
 
   function prepare() {
     // Start the single native player directly in the seal click. Its file contains
-    // a silent opening interval followed by synthetic tones, with levels/fade baked in for iOS.
+    // the original paper-opening cue followed by licensed music, mixed for iOS.
     unlockAudio();
     setFailed(false);
     try { return player()?.start().catch(() => { playbackFailed(); sequence.current?.cancelIntro(); }) ?? Promise.resolve(); }
@@ -40,11 +40,11 @@ const BackgroundMusic = forwardRef<MusicHandle, { revealed: boolean }>(function 
   }
 
   return <>
-    <audio ref={audio} src={`${import.meta.env.BASE_URL}audio/demo-soundtrack.wav`} preload="auto" aria-hidden="true"
+    <audio ref={audio} src={`${import.meta.env.BASE_URL}audio/invitation-demo.mp3`} preload="auto" aria-hidden="true"
       onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={repeatMusic} onError={playbackFailed}/>
     {revealed && <button type="button" className={`music-toggle ${playing ? 'is-playing' : ''}`} onClick={toggle}
       aria-label={playing ? 'Приостановить музыку' : 'Включить музыку'} aria-pressed={playing}
-      title={failed ? 'Не удалось воспроизвести. Нажмите, чтобы повторить.' : 'Синтезированная демонстрационная мелодия'}>
+      title={failed ? 'Не удалось воспроизвести. Нажмите, чтобы повторить.' : 'Canon in D Major · Kevin MacLeod'}>
       <span className="music-bars" aria-hidden="true"><i/><i/><i/><i/></span>
       <span>{playing ? 'Пауза' : failed ? 'Повторить' : 'Музыка'}</span>
     </button>}

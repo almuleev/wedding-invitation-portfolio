@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { addDemoPolicy, checkDemoFile, validateDemoBase } from './demo-isolation.mjs';
 
 test('demo rejects remote bases and traversal instead of publishing remote asset paths', () => {
@@ -33,4 +34,13 @@ test('demo rejects server code, private storage, original raster media and organ
     assert.throws(() => checkDemoFile(file, ''));
   }
   assert.doesNotThrow(() => checkDemoFile('images/example.svg', '<svg xmlns="http://www.w3.org/2000/svg"/>'));
+});
+
+test('only the exact approved outfit photos and audio pass the media exception', () => {
+  const name = 'images/dresscode/dress-beige.jpg';
+  const photo = readFileSync(new URL('../public/' + name, import.meta.url));
+  assert.doesNotThrow(() => checkDemoFile(name, photo));
+  const changed = Buffer.from(photo); changed[changed.length - 1] ^= 1;
+  assert.throws(() => checkDemoFile(name, changed), /Approved media changed/);
+  assert.throws(() => checkDemoFile('images/personal-portrait.jpg', photo));
 });
